@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>OSPF Template Creation (Cisco IOS-XE)</title>
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="container">
+    <form method="POST" action="/template/ospf">
+      <h3>Cisco IOS-XE OSPF Configuration Fields</h3>
+
+      <label>
+        <input type="checkbox" name="fields" value="process_id" checked disabled>
+        OSPF Process ID (mandatory)
+      </label><br>
+
+      <label>
+        <input type="checkbox" name="fields" value="router_id" checked disabled>
+        Router ID (mandatory)
+      </label><br>
+
+      <label>
+        <input type="checkbox" name="fields" value="network_ip" checked disabled>
+        Network IP (mandatory)
+      </label><br>
+
+      <label>
+        <input type="checkbox" name="fields" value="wildcard_mask" checked disabled>
+        Wildcard Mask (mandatory)
+      </label><br>
+
+      <label>
+        <input type="checkbox" name="fields" value="area" checked disabled>
+        Area (mandatory)
+      </label><br>
+
+      <h4>Optional OSPF Fields</h4>
+
+      <label>
+        <input type="checkbox" name="fields" value="auto_cost_reference_bandwidth">
+        Reference Bandwidth (auto-cost)
+      </label><br>
+
+      <label>
+        <input type="checkbox" name="fields" value="timers_throttle_spf">
+        SPF Throttle Timers
+      </label><br>
+
+      <label>
+        <input type="checkbox" name="fields" value="timers_throttle_lsa">
+        LSA Throttle Timers
+      </label><br>
+
+      <label>
+        <input type="checkbox" name="fields" value="default_information_originate">
+        Originate Default Route
+      </label><br>
+
+      <label>
+        <input type="checkbox" name="fields" value="log_adjacency_changes">
+        Log Adjacency Changes
+      </label><br>
+
+      <label>
+        <input type="checkbox" name="fields" value="compatible_rfc1583">
+        RFC1583 Compatibility
+      </label><br>
+
+      <button type="submit">Generate Cisco OSPF Template</button>
+    </form>
+  </div>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Device Information</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="container">
+    <h2>Device Configuration Details</h2>
+
+    <h3>OSPF Configuration</h3>
+
+    <table>
+      <tr>
+        <th>Process ID</th>
+        <td>{{ ospf_config.process_id }}</td>
+      </tr>
+      <tr>
+        <th>Reference Bandwidth</th>
+        <td>{{ ospf_config.reference_bandwidth }}</td>
+      </tr>
+    </table>
+
+    <br>
+
+    <h4>Networks</h4>
+    <table>
+      <tr><th>IP</th><th>Wildcard</th><th>Area</th></tr>
+      {% for net in ospf_config.networks %}
+        <tr>
+          <td>{{ net.ip }}</td>
+          <td>{{ net.wildcard }}</td>
+          <td>{{ net.area }}</td>
+        </tr>
+      {% endfor %}
+    </table>
+
+    <h3>Interface IPs</h3>
+    {% if interface_ips %}
+      <table>
+        <thead>
+          <tr>
+            <th>Interface</th>
+            <th>IP Address</th>
+            <th>Netmask</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for entry in interface_ips %}
+            <tr>
+              <td>{{ entry.interface }}</td>
+              <td>{{ entry.ip_address }}</td>
+              <td>{{ entry.netmask }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p>No interface IPs found.</p>
+    {% endif %}
+
+    <br>
+    <a href="/dashboard"><button>Back to Dashboard</button></a>
+  </div>
+</body>
+</html>
